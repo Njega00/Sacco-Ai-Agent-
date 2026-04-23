@@ -4,3 +4,4 @@ sqlalchemy
 google-generativeai
 httpx
 python-multipart
+python-dotenv

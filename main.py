@@ -1,15 +1,21 @@
 import os
 import httpx
 import google.generativeai as genai
+from dotenv import load_dotenv
 from fastapi import FastAPI, Depends, Request
 from sqlalchemy import create_engine, Column, Integer, String, Float
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session
 
 # --- 1. CONFIGURATION ---
-GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
-TELEGRAM_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN"
-DATABASE_URL = "sqlite:///./sacco_gemini.db"
+load_dotenv()
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./sacco_gemini.db")
+
+if not GEMINI_API_KEY or not TELEGRAM_TOKEN:
+    raise ValueError("Missing required environment variables. Copy .env.example to .env and fill in your keys.")
 
 # Setup Gemini
 genai.configure(api_key=GEMINI_API_KEY)
